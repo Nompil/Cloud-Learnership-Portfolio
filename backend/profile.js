@@ -1,0 +1,141 @@
+const responses = [
+  {
+    id: "certifications",
+    title: "What certifications has Nompilo earned?",
+    match: /\b(certification|certifications|certificate|certificates|credential|credentials)\b/i,
+    answer: [
+      "My existing profile lists nine professional certificates across Azure AI, cybersecurity, IT support, project management, AI and Red Hat systems administration.",
+      "I now hold the AWS Certified Solutions Architect - Associate certification (SAA-C03), with public Credly verification, alongside the supplied Praesignis completion certificate. I keep remaining Knowledge Check, CloudLabs and DataCamp records separate until verified.",
+    ],
+    evidence: [
+      { label: "Nine verified credential links", href: "#certifications" },
+      { label: "Programme evidence record", href: "#evidence" },
+    ],
+  },
+  {
+    id: "cloud-journey",
+    title: "What did Nompilo learn during the cloud learnership?",
+    match: /\b(learnership|praesignis|cloudlabs|datacamp|accelerator|cloud)\b(?!\s+capstone)/i,
+    answer: [
+      "I completed a six-month cloud learnership at Nedbank. I bring together my Cloud Data Solutions Accelerator learning with Praesignis, CloudLabs practice, Cloud Solutions Architecture evidence and DataCamp course work.",
+      "My technical toolkit also includes AWS services, databases, data reporting and software delivery, alongside a focus on understanding business rules before shaping a solution.",
+    ],
+    evidence: [
+      { label: "Programme & completion evidence", href: "#programme" },
+      { label: "Cloud and data skills", href: "#skills" },
+    ],
+  },
+  {
+    id: "technical-skills",
+    title: "What technical skills does Nompilo bring?",
+    match: /\b(technical skill|tech stack|technology|technologies|aws|database|data skill|cloud skill)\b/i,
+    answer: [
+      "My existing portfolio lists AWS services including IAM, S3, Elastic Beanstalk, RDS, CloudFront, Route 53, EventBridge and CloudWatch.",
+      "My broader toolkit includes PostgreSQL, MySQL, SQL, Power BI, DAX, Node.js, React, Python, PHP / Laravel, REST APIs and GitHub Actions.",
+    ],
+    evidence: [
+      { label: "Skills in practice", href: "#skills" },
+      { label: "Certification journey", href: "#certifications" },
+    ],
+  },
+  {
+    id: "capstone",
+    title: "What is Nompilo's cloud capstone?",
+    match: /\b(capstone|programme project|accelerator project)\b/i,
+    answer: [
+      "My capstone is Transaction Insights, Risk Monitoring and Analyst Investigation, presented as the Imbokodo Risk and Compliance Workbench. My project came first and received the capstone project prize.",
+      "My weekly technical portfolio, fintrust-cloud-portfolio, records Weeks 1-12 of AWS architecture, SQL, Python automation, diagrams and validation work. My separate capstone plan, report and presentation show how I turned that foundation into a transaction-intelligence solution. I distinguish the implemented work from the proposed cloud path, and I have not yet verified the full end-to-end AWS integration.",
+    ],
+    evidence: [
+      { label: "Capstone presentation", href: "https://nompil.github.io/NE_Capstone_Presentation/" },
+      { label: "Capstone report", href: "https://github.com/Nompil/fintrust-cloud-portfolio/blob/main/capstone-report.pdf" },
+      { label: "Weekly technical portfolio", href: "https://github.com/Nompil/fintrust-cloud-portfolio" },
+      { label: "Capstone project section", href: "#capstone" },
+    ],
+  },
+  {
+    id: "analysis",
+    title: "Why is Nompilo suitable for a Systems Analyst role?",
+    match: /\b(system|systems|business analyst|requirements|business rule|process|workflow|gap analysis)\b/i,
+    answer: [
+      "I start by clarifying the business rule, users, expected outcome, exceptions and constraints before designing a technical solution.",
+      "My software-development and technical systems-analysis background supports translating stakeholder requirements into system flows, technical documentation and practical implementation.",
+    ],
+    evidence: [
+      { label: "Business & solution analysis", href: "#skills" },
+      { label: "Capstone project", href: "#capstone" },
+    ],
+  },
+  {
+    id: "security",
+    title: "What cybersecurity learning is in Nompilo's certification journey?",
+    match: /\b(cyber(?:security)?|security|secure|audit|risk|vulnerabilit|threat|finding)\b/i,
+    answer: [
+      "My existing certification record includes the Google Cybersecurity Professional Certificate, a Cybersecurity Specialisation Bootcamp and Cisco Introduction to Cybersecurity.",
+      "These credentials complement my broader technical and systems-analysis background.",
+    ],
+    evidence: [
+      { label: "Certification journey", href: "#certifications" },
+      { label: "Technical skills", href: "#skills" },
+    ],
+  },
+  {
+    id: "delivery",
+    title: "What software development experience does Nompilo bring?",
+    match: /\b(software|deliver|developer|development|full.?stack|build|test|trustcircle)\b/i,
+    answer: [
+      "My prior development work includes Node.js, React, Python, PHP / Laravel, REST APIs and PostgreSQL, alongside AWS deployment workflows.",
+      "My cloud capstone applies that foundation to transaction data validation and analyst-focused risk review. I distinguish implemented software from the proposed cloud flow, and I have not yet verified the full AWS integration.",
+    ],
+    evidence: [
+      { label: "Skills in practice", href: "#skills" },
+      { label: "Capstone project", href: "#capstone" },
+    ],
+  },
+  {
+    id: "differentiator",
+    title: "What makes Nompilo different?",
+    match: /\b(different|differentiat|stand out|strength|hire|value|bring|why n(?:ompilo)?\b)/i,
+    answer: [
+      "I combine a software-development and systems-analysis foundation with a growing cloud and data toolkit.",
+      "I bring a business-first approach: clarify the rules, users, exceptions and expected outcomes before choosing or building a technical solution.",
+    ],
+    evidence: [
+      { label: "Skills in practice", href: "#skills" },
+      { label: "Learning reflections", href: "#reflections" },
+    ],
+  },
+  {
+    id: "availability",
+    title: "What is Nompilo’s availability?",
+    match: /\b(available|availability|location|midrand|johannesburg|remote|relocat|start|province)\b/i,
+    answer: [
+      "I am available immediately and based in Midrand, Johannesburg.",
+      "I am open to remote opportunities or roles across South Africa.",
+    ],
+    evidence: [{ label: "Contact Nompilo", href: "#contact" }],
+  },
+];
+
+function answerQuestion(question) {
+  const match = responses.find((response) => response.match.test(question));
+  if (!match) {
+    return {
+      matched: false,
+      title: "I couldn’t find a direct portfolio match.",
+      answer: [
+        "I can answer from the information currently listed on this site. Try asking about my cloud learnership, capstone, technical skills, certifications or business-analysis approach.",
+      ],
+      evidence: [{ label: "Contact Nompilo", href: "#contact" }],
+    };
+  }
+
+  return {
+    matched: true,
+    title: match.title,
+    answer: match.answer,
+    evidence: match.evidence,
+  };
+}
+
+module.exports = { answerQuestion };

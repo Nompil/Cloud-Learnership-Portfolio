@@ -1,0 +1,74 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { answerQuestion } = require("./profile");
+
+test("matches systems analysis questions to portfolio evidence", () => {
+  const result = answerQuestion("Why is Nompilo suitable for a Systems Analyst role?");
+  assert.equal(result.matched, true);
+  assert.equal(result.title, "Why is Nompilo suitable for a Systems Analyst role?");
+  assert.ok(result.answer.some((paragraph) => paragraph.includes("business rule")));
+  assert.ok(result.evidence.length > 0);
+});
+
+test("matches cybersecurity questions to relevant credential evidence", () => {
+  const result = answerQuestion("What cybersecurity evidence is in the portfolio?");
+  assert.equal(result.matched, true);
+  assert.ok(result.answer.some((paragraph) => paragraph.includes("Google Cybersecurity Professional Certificate")));
+  assert.ok(result.evidence.some((source) => source.href === "#certifications"));
+});
+
+test("answers cloud learnership questions without inventing assessment scores", () => {
+  const result = answerQuestion("What did Nompilo learn during the cloud learnership?");
+  assert.equal(result.matched, true);
+  assert.ok(result.answer.some((paragraph) => paragraph.includes("six-month cloud learnership")));
+  assert.ok(result.evidence.some((source) => source.href === "#programme"));
+});
+
+test("points certification questions to the existing credential record", () => {
+  const result = answerQuestion("What certifications has Nompilo earned?");
+  assert.equal(result.matched, true);
+  assert.ok(result.answer.some((paragraph) => paragraph.includes("nine professional certificates")));
+  assert.ok(result.evidence.some((source) => source.href === "#certifications"));
+});
+
+test("describes the capstone and links its supplied project evidence", () => {
+  const result = answerQuestion("What is Nompilo's cloud capstone?");
+  assert.equal(result.matched, true);
+  assert.ok(result.answer.some((paragraph) => paragraph.includes("Transaction Insights")));
+  assert.ok(result.answer.some((paragraph) => paragraph.includes("not yet verified")));
+  assert.ok(result.evidence.some((source) => source.href === "https://github.com/Nompil/fintrust-cloud-portfolio/blob/main/capstone-report.pdf"));
+  assert.ok(result.evidence.some((source) => source.href === "https://github.com/Nompil/fintrust-cloud-portfolio"));
+});
+
+test("does not invent an answer for an unsupported question", () => {
+  const result = answerQuestion("What is Nompilo's favourite food?");
+  assert.equal(result.matched, false);
+  assert.match(result.title, /couldn’t find a direct portfolio match/i);
+});
+
+test("Q&A evidence links point to sections in the portfolio", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "frontend", "index.html"), "utf8");
+  const sectionIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
+  const questions = [
+    "What certifications has Nompilo earned?",
+    "What did Nompilo learn during the cloud learnership?",
+    "What technical skills does Nompilo bring?",
+    "What is Nompilo's cloud capstone?",
+    "Why is Nompilo suitable for a Systems Analyst role?",
+    "What cybersecurity learning is in Nompilo's certification journey?",
+    "What software development experience does Nompilo bring?",
+    "What makes Nompilo stand out?",
+    "What is Nompilo's availability?",
+    "What is Nompilo's favourite food?",
+  ];
+
+  for (const question of questions) {
+    for (const source of answerQuestion(question).evidence) {
+      if (source.href.startsWith("#")) {
+        assert.ok(sectionIds.has(source.href.slice(1)), `${question} links to missing section ${source.href}`);
+      }
+    }
+  }
+});

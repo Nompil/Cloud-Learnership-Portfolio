@@ -12,9 +12,19 @@ The site is independent from the existing professional profile:
 
 ## Publishing
 
-This is a static GitHub Pages site. Its recruiter Q&A uses curated, local
-portfolio answers; it does not require the separate Express API used for local
-development in the consolidated workspace.
+The frontend is published on GitHub Pages. The Express API lives in `backend/`
+and is configured as a Render Blueprint in `render.yaml`. The Q&A uses curated
+portfolio answers; it does not call an AI provider.
+
+To provision the API, connect this repository to Render and create a Blueprint
+from `render.yaml`. The Blueprint configures a free Node web service, installs
+the locked dependencies, starts the API and checks `/api/health`. Its CORS
+allowlist permits the GitHub Pages origin. Render's free service may spin down
+after inactivity, so the first request after a quiet period can take longer.
+
+The portfolio points to the service URL configured in `index.html` under the
+`api-base-url` meta tag. If Render assigns a different service URL, update that
+value to the service URL followed by `/api`.
 
 The `assets/` directory contains the supplied Praesignis completion certificate,
 CloudLabs completion record, AWS Solutions Architect badge image and cloud
