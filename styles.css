@@ -202,7 +202,7 @@ h1, h2, h3 { font-family: "Manrope", "Segoe UI", sans-serif; line-height: 1.18; 
 .capstone-details dd { margin: 0; color: var(--muted); font-size: .82rem; }
 .capstone-links { display: flex; flex-wrap: wrap; gap: .5rem; }
 .reflections-section { background: var(--white); }
-.reflection-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.reflection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .reflection-card { position: relative; min-height: 275px; padding: 1.5rem; border: 1px solid var(--line); border-radius: .8rem; background: #fff; }
 .reflection-number { position: absolute; top: .8rem; right: 1rem; color: #e2ecec; font-family: "Manrope", sans-serif; font-size: 2.3rem; font-weight: 800; }
 .reflection-card .case-label { position: relative; max-width: 80%; margin: .35rem 0 1.2rem; }
@@ -626,3 +626,17 @@ body::before { display: none; }
 h1, h2, h3, p, dt, dd, span, a, label, button { overflow-wrap: anywhere; }
 .hero-content, .portrait-card, .programme-card, .evidence-panel, .capstone-content, .reflection-card, .feedback-card, .capability-card, .question-card, .answer-card, .certification-card { min-width: 0; }
 .capstone-details div:last-child { grid-column: 1 / -1; }
+.week-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+.week-card { display: block; min-width: 0; padding: 1.1rem; border: 1px solid var(--line); border-radius: .7rem; color: var(--ink); background: var(--white); text-decoration: none; transition: transform 150ms ease, box-shadow 150ms ease; }
+.week-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgb(23 43 63 / 9%); }
+.week-card > span { color: var(--teal); font-size: .68rem; font-weight: 800; letter-spacing: .12em; }
+.week-card h3 { margin: .55rem 0; font-size: 1.05rem; }
+.week-card p { margin: 0; color: var(--muted); font-size: .8rem; }
+.weekly-work-note { max-width: 900px; margin: 1.25rem 0; color: var(--muted); font-size: .88rem; }
+.weekly-work-section > .button { margin-top: .25rem; }
+@media (max-width: 720px) {
+  .week-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .week-map { grid-template-columns: 1fr; }
+}

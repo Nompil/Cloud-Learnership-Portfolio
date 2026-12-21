@@ -24,7 +24,7 @@ const staticAnswers = [
     evidence: [{ label: "Programme evidence", href: "#programme" }, { label: "Reflection journal", href: "#reflections" }],
   },
   {
-    match: /technical skill|tech stack|technology|technologies|aws|database|data skill|cloud skill/i,
+    match: /technical skills?|tech stack|technology|technologies|aws|database|data skills?|cloud skills?/i,
     title: "What technical skills do I bring?",
     answer: [
       "I work across AWS services, PostgreSQL, MySQL, SQL, Power BI, DAX, Node.js, React, Python, PHP / Laravel, REST APIs and GitHub Actions.",
@@ -41,6 +41,7 @@ const staticAnswers = [
     ],
     evidence: [
       { label: "Capstone presentation", href: "https://nompil.github.io/NE_Capstone_Presentation/" },
+      { label: "Capstone plan", href: "https://github.com/Nompil/fintrust-cloud-portfolio/blob/main/portfolio-and-capstone-plan.md" },
       { label: "Capstone report", href: "https://github.com/Nompil/fintrust-cloud-portfolio/blob/main/capstone-report.pdf" },
       { label: "Capstone section", href: "#capstone" },
     ],

@@ -28,7 +28,7 @@ const responses = [
   {
     id: "technical-skills",
     title: "What technical skills does Nompilo bring?",
-    match: /\b(technical skill|tech stack|technology|technologies|aws|database|data skill|cloud skill)\b/i,
+    match: /\b(technical skills?|tech stack|technology|technologies|aws|database|data skills?|cloud skills?)\b/i,
     answer: [
       "My existing portfolio lists AWS services including IAM, S3, Elastic Beanstalk, RDS, CloudFront, Route 53, EventBridge and CloudWatch.",
       "My broader toolkit includes PostgreSQL, MySQL, SQL, Power BI, DAX, Node.js, React, Python, PHP / Laravel, REST APIs and GitHub Actions.",
@@ -48,6 +48,7 @@ const responses = [
     ],
     evidence: [
       { label: "Capstone presentation", href: "https://nompil.github.io/NE_Capstone_Presentation/" },
+      { label: "Capstone plan", href: "https://github.com/Nompil/fintrust-cloud-portfolio/blob/main/portfolio-and-capstone-plan.md" },
       { label: "Capstone report", href: "https://github.com/Nompil/fintrust-cloud-portfolio/blob/main/capstone-report.pdf" },
       { label: "Weekly technical portfolio", href: "https://github.com/Nompil/fintrust-cloud-portfolio" },
       { label: "Capstone project section", href: "#capstone" },

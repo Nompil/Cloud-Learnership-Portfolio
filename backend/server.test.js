@@ -26,6 +26,14 @@ test("answers cloud learnership questions without inventing assessment scores", 
   assert.ok(result.evidence.some((source) => source.href === "#programme"));
 });
 
+test("routes the suggested technical skills question to skills evidence", () => {
+  const result = answerQuestion("What technical skills does Nompilo bring?");
+  assert.equal(result.matched, true);
+  assert.equal(result.title, "What technical skills does Nompilo bring?");
+  assert.ok(result.answer.some((paragraph) => paragraph.includes("PostgreSQL")));
+  assert.ok(result.evidence.some((source) => source.href === "#skills"));
+});
+
 test("points certification questions to the existing credential record", () => {
   const result = answerQuestion("What certifications has Nompilo earned?");
   assert.equal(result.matched, true);
@@ -38,6 +46,7 @@ test("describes the capstone and links its supplied project evidence", () => {
   assert.equal(result.matched, true);
   assert.ok(result.answer.some((paragraph) => paragraph.includes("Transaction Insights")));
   assert.ok(result.answer.some((paragraph) => paragraph.includes("not yet verified")));
+  assert.ok(result.evidence.some((source) => source.href === "https://github.com/Nompil/fintrust-cloud-portfolio/blob/main/portfolio-and-capstone-plan.md"));
   assert.ok(result.evidence.some((source) => source.href === "https://github.com/Nompil/fintrust-cloud-portfolio/blob/main/capstone-report.pdf"));
   assert.ok(result.evidence.some((source) => source.href === "https://github.com/Nompil/fintrust-cloud-portfolio"));
 });
