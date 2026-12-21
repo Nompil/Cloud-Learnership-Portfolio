@@ -13,6 +13,12 @@ the existing capstone application separate from the weekly learning record:
 - Existing professional profile: <https://nompil.github.io/My-Profile/>
 - Cloud learnership portfolio: <https://nompil.github.io/Cloud-Learnership-Portfolio/>
 
+The site also introduces a proposed responsible ML/AI project inspired by
+reflection on consequential results. It is explicitly marked as not yet built
+or trained. The proposed work uses public or synthetic data, evaluates model
+quality and fairness across groups, tests mitigations and documents trade-offs
+and limitations rather than claiming perfect neutrality.
+
 ## Publishing
 
 The frontend is published on GitHub Pages. The Express API lives in `backend/`

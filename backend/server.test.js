@@ -34,6 +34,15 @@ test("routes the suggested technical skills question to skills evidence", () => 
   assert.ok(result.evidence.some((source) => source.href === "#skills"));
 });
 
+test("describes the planned fair-ML project without claiming it is built", () => {
+  const result = answerQuestion("How will I explore fairness in machine learning?");
+  assert.equal(result.matched, true);
+  assert.equal(result.title, "What is Nompilo's proposed responsible AI project?");
+  assert.ok(result.answer.some((paragraph) => paragraph.includes("public or synthetic data")));
+  assert.ok(result.answer.some((paragraph) => paragraph.includes("has not been built or trained yet")));
+  assert.ok(result.evidence.some((source) => source.href === "#next-project"));
+});
+
 test("points certification questions to the existing credential record", () => {
   const result = answerQuestion("What certifications has Nompilo earned?");
   assert.equal(result.matched, true);
@@ -71,6 +80,7 @@ test("Q&A evidence links point to sections in the portfolio", () => {
     "What certifications has Nompilo earned?",
     "What did Nompilo learn during the cloud learnership?",
     "What technical skills does Nompilo bring?",
+    "How will I explore fairness in machine learning?",
     "What is Nompilo's cloud capstone?",
     "Why is Nompilo suitable for a Systems Analyst role?",
     "What cybersecurity learning is in Nompilo's certification journey?",

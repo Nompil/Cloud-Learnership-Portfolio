@@ -30,6 +30,15 @@ const staticAnswers = [
     evidence: [{ label: "Skills in practice", href: "#skills" }, { label: "Weekly technical portfolio", href: "https://github.com/Nompil/fintrust-cloud-portfolio" }],
   },
   {
+    match: /\b(machine learning|ml\/ai|artificial intelligence|responsible ai|model training|training models|train(?:ing)? (?:a|an|the )?model|bias(?:ed|es)?|unbiased|fairness|next project)\b/i,
+    title: "What is my proposed responsible AI project?",
+    answer: [
+      "My proposed next project is to train and evaluate machine-learning models with fairness and accountability in mind. Reflection on my own results has made me curious about how data, labels and model choices can shape consequential outcomes.",
+      "I plan to use responsibly sourced public or synthetic data, establish a reproducible baseline, compare predictive quality and relevant fairness measures across groups, test mitigations and document trade-offs in a model card. This project has not been built or trained yet, and I would not claim any model can be completely unbiased.",
+    ],
+    evidence: [{ label: "Proposed ML/AI project", href: "#next-project" }, { label: "Technical skills", href: "#skills" }],
+  },
+  {
     match: /capstone|programme project|accelerator project/i,
     title: "What is my cloud capstone?",
     answer: [

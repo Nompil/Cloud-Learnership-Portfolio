@@ -39,6 +39,19 @@ const responses = [
     ],
   },
   {
+    id: "responsible-ml",
+    title: "What is Nompilo's proposed responsible AI project?",
+    match: /\b(machine learning|ml\/ai|artificial intelligence|responsible ai|model training|training models|train(?:ing)? (?:a|an|the )?model|bias(?:ed|es)?|unbiased|fairness|next project)\b/i,
+    answer: [
+      "My proposed next project is to train and evaluate machine-learning models with fairness and accountability in mind. Reflection on my own results has made me curious about how data, labels and model choices can shape consequential outcomes.",
+      "I plan to use responsibly sourced public or synthetic data, establish a reproducible baseline, compare predictive quality and relevant fairness measures across groups, test mitigations and document trade-offs in a model card. This project has not been built or trained yet, and I would not claim any model can be completely unbiased.",
+    ],
+    evidence: [
+      { label: "Proposed ML/AI project", href: "#next-project" },
+      { label: "Technical skills", href: "#skills" },
+    ],
+  },
+  {
     id: "capstone",
     title: "What is Nompilo's cloud capstone?",
     match: /\b(capstone|programme project|accelerator project)\b/i,
@@ -128,7 +141,7 @@ function answerQuestion(question) {
       matched: false,
       title: "I couldn’t find a direct portfolio match.",
       answer: [
-        "I can answer from the information currently listed on this site. Try asking about my cloud learnership, capstone, technical skills, certifications or business-analysis approach.",
+        "I can answer from the information currently listed on this site. Try asking about my cloud learnership, capstone, technical skills, responsible ML/AI project, certifications or business-analysis approach.",
       ],
       evidence: [{ label: "Contact Nompilo", href: "#contact" }],
     };
