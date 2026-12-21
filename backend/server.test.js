@@ -59,7 +59,13 @@ test("does not invent an answer for an unsupported question", () => {
 });
 
 test("Q&A evidence links point to sections in the portfolio", () => {
-  const html = fs.readFileSync(path.join(__dirname, "..", "frontend", "index.html"), "utf8");
+  const portfolioPaths = [
+    path.join(__dirname, "..", "frontend", "index.html"),
+    path.join(__dirname, "..", "index.html"),
+  ];
+  const portfolioPath = portfolioPaths.find((filePath) => fs.existsSync(filePath));
+  assert.ok(portfolioPath, "Portfolio HTML should exist beside the backend or under frontend/");
+  const html = fs.readFileSync(portfolioPath, "utf8");
   const sectionIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
   const questions = [
     "What certifications has Nompilo earned?",
