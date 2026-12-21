@@ -21,6 +21,9 @@ from `render.yaml`. The Blueprint configures a free Node web service, installs
 the locked dependencies, starts the API and checks `/api/health`. Its CORS
 allowlist permits the GitHub Pages origin. Render's free service may spin down
 after inactivity, so the first request after a quiet period can take longer.
+Because this Blueprint uses the public repository URL, publish backend changes
+with **Manual Deploy → Deploy latest commit** in the Render dashboard after
+pushing them to GitHub.
 
 The portfolio points to the service URL configured in `index.html` under the
 `api-base-url` meta tag. If Render assigns a different service URL, update that
