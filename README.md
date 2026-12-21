@@ -18,6 +18,8 @@ reflection on consequential results. It is explicitly marked as not yet built
 or trained. The proposed work uses public or synthetic data, evaluates model
 quality and fairness across groups, tests mitigations and documents trade-offs
 and limitations rather than claiming perfect neutrality.
+The certification section separately lists the Microsoft Azure Fundamentals
+(AZ-900) exam planned for January 2027 as in progress, not earned.
 
 ## Publishing
 

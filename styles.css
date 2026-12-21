@@ -27,6 +27,7 @@ button, input { font: inherit; }
 .brand-accent { color: var(--teal); }
 .navigation { display: flex; align-items: center; gap: .25rem; }
 .navigation a, .site-footer nav a { padding: .65rem .9rem; border-radius: .65rem; color: var(--muted); font-weight: 700; text-decoration: none; }
+.navigation a { flex: 0 0 auto; padding-right: .55rem; padding-left: .55rem; font-size: .9rem; white-space: nowrap; }
 .navigation a:hover, .navigation a:focus-visible, .navigation a.active { color: #075d59; background: var(--teal-light); }
 .menu-toggle { display: none; border: 0; color: var(--ink); background: transparent; font-size: 1.35rem; }
 .page-section { padding-right: clamp(1.25rem, 4vw, 4rem); padding-left: clamp(1.25rem, 4vw, 4rem); }
@@ -123,12 +124,14 @@ h1, h2, h3 { font-family: "Manrope", "Segoe UI", sans-serif; line-height: 1.18; 
   .hero { grid-template-columns: minmax(0, 1.2fr) minmax(250px, .8fr); gap: 2rem; }
   .capability-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 720px) {
+@media (max-width: 1200px) {
   .site-header { min-height: 70px; }
   .menu-toggle { display: block; }
   .navigation { position: absolute; top: calc(100% - 1px); right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; padding: .6rem 1rem 1rem; border-bottom: 1px solid var(--line); background: var(--white); }
   .navigation.is-open { display: flex; }
   .navigation a { padding: .75rem 1rem; }
+}
+@media (max-width: 720px) {
   .hero { grid-template-columns: 1fr; padding-top: 3.5rem; padding-bottom: 3.5rem; }
   .portrait-card { width: 100%; max-width: 480px; justify-self: center; }
   .portrait-card > img { max-height: 420px; }
@@ -591,6 +594,8 @@ body::before { display: none; }
 
 .certification-card::before { background: var(--pink); }
 .certification-card-featured { border-color: #efb3aa; background: #fff8f6; }
+.certification-card-planned { border-style: dashed; background: #f8fafb; }
+.certification-card-planned em { color: #75520b; }
 .contact-section { border-top: 0; color: var(--white); background: var(--teal); }
 .contact-section .eyebrow { color: #c5f2ec; }
 .contact-section h2 { color: var(--white); }
