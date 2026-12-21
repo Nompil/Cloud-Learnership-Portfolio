@@ -43,14 +43,17 @@ const responses = [
     title: "What is Nompilo's cloud capstone?",
     match: /\b(capstone|programme project|accelerator project)\b/i,
     answer: [
-      "My capstone is Transaction Insights, Risk Monitoring and Analyst Investigation, presented as the Imbokodo Risk and Compliance Workbench. My project came first and received the capstone project prize.",
-      "My weekly technical portfolio, fintrust-cloud-portfolio, records Weeks 1-12 of AWS architecture, SQL, Python automation, diagrams and validation work. My separate capstone plan, report and presentation show how I turned that foundation into a transaction-intelligence solution. I distinguish the implemented work from the proposed cloud path, and I have not yet verified the full end-to-end AWS integration.",
+      "My existing capstone is FinTrust: a transaction monitoring and risk-alert platform for the fictional Imbokodo Bank case study. It validates transaction uploads, separates quarantined source rows from accepted transactions, scores risk and supports analyst review.",
+      "The fintrust repository documents the AWS-hosted demonstration and its verification. The 22 October 2026 release records 1,181 passing Linux tests and live checks of sign-in, transaction intake, scoring, review and reporting. My separate fintrust-cloud-portfolio repository contains the Weeks 1-12 learning work.",
     ],
     evidence: [
+      { label: "Existing FinTrust capstone repository", href: "https://github.com/Nompil/fintrust" },
+      { label: "AWS demonstration", href: "https://qzgzopn8o4.execute-api.af-south-1.amazonaws.com/dev/" },
       { label: "Capstone presentation", href: "https://nompil.github.io/NE_Capstone_Presentation/" },
-      { label: "Capstone plan", href: "https://github.com/Nompil/fintrust-cloud-portfolio/blob/main/portfolio-and-capstone-plan.md" },
-      { label: "Capstone report", href: "https://github.com/Nompil/fintrust-cloud-portfolio/blob/main/capstone-report.pdf" },
-      { label: "Weekly technical portfolio", href: "https://github.com/Nompil/fintrust-cloud-portfolio" },
+      { label: "Demonstration runbook", href: "https://github.com/Nompil/fintrust/blob/release%2Ffintrust-consolidated-20261016/docs/CLOUD_DEMONSTRATION_RUNBOOK.md" },
+      { label: "Verified release evidence", href: "https://github.com/Nompil/fintrust/tree/release%2Ffintrust-consolidated-20261016/docs/EVIDENCE/14-presentation-feedback-2026-10-22" },
+      { label: "Linux CI results", href: "https://github.com/Nompil/fintrust/actions/runs/39766764595" },
+      { label: "Weeks 1-12 learning portfolio", href: "https://github.com/Nompil/fintrust-cloud-portfolio" },
       { label: "Capstone project section", href: "#capstone" },
     ],
   },
@@ -86,7 +89,7 @@ const responses = [
     match: /\b(software|deliver|developer|development|full.?stack|build|test|trustcircle)\b/i,
     answer: [
       "My prior development work includes Node.js, React, Python, PHP / Laravel, REST APIs and PostgreSQL, alongside AWS deployment workflows.",
-      "My cloud capstone applies that foundation to transaction data validation and analyst-focused risk review. I distinguish implemented software from the proposed cloud flow, and I have not yet verified the full AWS integration.",
+      "My FinTrust capstone applies that foundation to an AWS-hosted transaction-risk application with documented live-workflow checks, test evidence and operational boundaries.",
     ],
     evidence: [
       { label: "Skills in practice", href: "#skills" },

@@ -1,8 +1,5 @@
-const configuredApiBaseUrl = document.querySelector('meta[name="api-base-url"]').content.trim();
-const localApiHost = ["localhost", "127.0.0.1"].includes(window.location.hostname)
-  && window.location.port === "3000";
-const apiBaseUrl = configuredApiBaseUrl
-  || (localApiHost ? `${window.location.origin}/api` : "");
+const apiBaseUrl = document.querySelector('meta[name="api-base-url"]').content.trim()
+  || `${window.location.origin}/api`;
 const form = document.querySelector("#question-form");
 const questionInput = document.querySelector("#question");
 const answerCard = document.querySelector("#answer-card");
@@ -36,13 +33,16 @@ const staticAnswers = [
     match: /capstone|programme project|accelerator project/i,
     title: "What is my cloud capstone?",
     answer: [
-      "My capstone is Transaction Insights, Risk Monitoring and Analyst Investigation, presented as the Imbokodo Risk and Compliance Workbench. My project came first and received the capstone project prize.",
-      "My separate weekly portfolio records Weeks 1-12 of AWS architecture, SQL, Python automation, diagrams and validation work. I distinguish the implemented work from the proposed cloud path, and I have not yet verified the full end-to-end AWS integration.",
+      "My existing capstone is FinTrust: a transaction monitoring and risk-alert platform for the fictional Imbokodo Bank case study. It validates transaction uploads, separates quarantined source rows from accepted transactions, scores risk and supports analyst review.",
+      "The fintrust repository documents the AWS-hosted demonstration and its verification. The 22 October 2026 release records 1,181 passing Linux tests and live checks of sign-in, transaction intake, scoring, review and reporting. My separate fintrust-cloud-portfolio repository contains the Weeks 1-12 learning work.",
     ],
     evidence: [
+      { label: "Existing FinTrust capstone repository", href: "https://github.com/Nompil/fintrust" },
+      { label: "AWS demonstration", href: "https://qzgzopn8o4.execute-api.af-south-1.amazonaws.com/dev/" },
       { label: "Capstone presentation", href: "https://nompil.github.io/NE_Capstone_Presentation/" },
-      { label: "Capstone plan", href: "https://github.com/Nompil/fintrust-cloud-portfolio/blob/main/portfolio-and-capstone-plan.md" },
-      { label: "Capstone report", href: "https://github.com/Nompil/fintrust-cloud-portfolio/blob/main/capstone-report.pdf" },
+      { label: "Demonstration runbook", href: "https://github.com/Nompil/fintrust/blob/release%2Ffintrust-consolidated-20261016/docs/CLOUD_DEMONSTRATION_RUNBOOK.md" },
+      { label: "Verified release evidence", href: "https://github.com/Nompil/fintrust/tree/release%2Ffintrust-consolidated-20261016/docs/EVIDENCE/14-presentation-feedback-2026-10-22" },
+      { label: "Linux CI results", href: "https://github.com/Nompil/fintrust/actions/runs/39766764595" },
       { label: "Capstone section", href: "#capstone" },
     ],
   },
@@ -69,7 +69,7 @@ const staticAnswers = [
     title: "What makes Nompilo different?",
     answer: [
       "I combine a software-development and systems-analysis foundation with a growing cloud and data toolkit.",
-      "I bring a business-first approach, practical technical evidence, a first-place capstone achievement and the resilience to keep improving when the outcome is uncertain.",
+      "I bring a business-first approach, practical technical evidence, a first-place deployed capstone and the resilience to keep improving when the outcome is uncertain.",
     ],
     evidence: [{ label: "Reflection journal", href: "#reflections" }, { label: "Manager and mentor feedback", href: "#feedback" }, { label: "Capstone project", href: "#capstone" }],
   },
@@ -127,23 +127,6 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  const fallback = staticAnswers.find((response) => response.match.test(question));
-  if (!apiBaseUrl) {
-    if (fallback) {
-      renderAnswer(fallback);
-      apiStatus.textContent = "Response based on the portfolio information shown.";
-    } else {
-      renderAnswer({
-        title: "No matching portfolio evidence yet.",
-        answer: ["Try asking about the cloud learnership, capstone, technical skills, certifications or business-analysis approach."],
-        evidence: [],
-      });
-      apiStatus.textContent = "No exact match found. Try a suggested question.";
-    }
-    answerCard.setAttribute("aria-busy", "false");
-    return;
-  }
-
   apiStatus.textContent = "Finding relevant portfolio evidence…";
   answerCard.setAttribute("aria-busy", "true");
   answerTitle.textContent = question;
@@ -166,6 +149,7 @@ form.addEventListener("submit", async (event) => {
       ? "Response based on the portfolio information shown."
       : "No exact match found. Try a suggested question or contact Nompilo.";
   } catch (error) {
+    const fallback = staticAnswers.find((response) => response.match.test(question));
     if (fallback) {
       renderAnswer(fallback);
       apiStatus.textContent = "Response based on the portfolio information shown.";

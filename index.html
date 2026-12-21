@@ -174,17 +174,17 @@
           <a class="week-card" href="https://github.com/Nompil/fintrust-cloud-portfolio/tree/main/week11" target="_blank" rel="noreferrer"><span>WEEK 11</span><h3>Well-Architected &amp; advanced SQL</h3><p>Pillar mapping, PostgreSQL windows and CTEs, retries and S3 audits.</p></a>
           <a class="week-card" href="https://github.com/Nompil/fintrust-cloud-portfolio/tree/main/week12" target="_blank" rel="noreferrer"><span>WEEK 12</span><h3>Cost governance &amp; tuning</h3><p>Cost Explorer, Organizations, SCPs, scheduling and SQL tuning.</p></a>
         </div>
-        <p class="weekly-work-note">These are my documented weekly learning exercises; the transaction-risk capstone is presented separately below.</p>
-        <a class="button button-primary" href="https://github.com/Nompil/fintrust-cloud-portfolio" target="_blank" rel="noreferrer">Explore the complete FinTrust repository <span aria-hidden="true">↗</span></a>
+        <p class="weekly-work-note">This repository is my weekly learning record. My existing capstone application is the separate <a href="https://github.com/Nompil/fintrust" target="_blank" rel="noreferrer">FinTrust project repository</a>.</p>
+        <a class="button button-primary" href="https://github.com/Nompil/fintrust-cloud-portfolio" target="_blank" rel="noreferrer">Open Weeks 1-12 learning portfolio <span aria-hidden="true">↗</span></a>
       </section>
 
       <section class="section section-muted page-section capstone-section" id="capstone" aria-labelledby="capstone-title">
         <header class="section-heading">
           <p class="eyebrow">CAPSTONE PROJECT</p>
-          <h2 id="capstone-title">The learning, put to work.</h2>
+          <h2 id="capstone-title">A deployed, verified transaction-risk capstone.</h2>
           <p>
-            In my capstone, I explore how transaction-risk monitoring and cloud
-            data workflows can help analysts review flagged activity and explain decisions.
+            FinTrust is my existing capstone project: an AWS-hosted transaction
+            monitoring and risk-alert platform for a fictional banking case study.
           </p>
         </header>
         <article class="capstone-card">
@@ -194,28 +194,31 @@
             <span class="capstone-cloud">CLOUD<br><b>→</b><br>OUTCOME</span>
           </div>
           <div class="capstone-content">
-            <p class="case-label">CLOUD DATA SOLUTIONS · TRANSACTION RISK</p>
-            <h3>Transaction Insights, Risk Monitoring &amp; Analyst Investigation</h3>
-            <p class="capstone-alias">Imbokodo Risk and Compliance Workbench <span>·</span> Winning capstone project</p>
+            <p class="case-label">FINTRUST · TRANSACTION MONITORING &amp; RISK ALERTS</p>
+            <h3>FinTrust: Transaction Monitoring &amp; Risk Alert Platform</h3>
+            <p class="capstone-alias">Imbokodo Risk and Compliance Workbench <span>·</span> First-place capstone project</p>
             <p class="capstone-achievement">CAPSTONE ACHIEVEMENT <strong>1ST PLACE</strong></p>
             <p class="capstone-summary">
-              I designed a transaction-risk monitoring solution
-              that turns a banking problem into a clear cloud architecture,
-              traceable data flow and analyst-focused investigation experience.
+              I built a transaction workflow that validates uploaded files,
+              preserves invalid-row evidence, scores accepted transactions and
+              helps analysts investigate risk and record decisions.
             </p>
             <dl class="capstone-details">
-              <div><dt>Challenge</dt><dd>I turn transaction files into reviewable data, preserve invalid-row evidence and make flagged activity easier to investigate.</dd></div>
-              <div><dt>Project evidence</dt><dd>My project came first and received the capstone project prize. My presentation identifies me as the cloud learner, while my separate weekly portfolio records the Weeks 1-12 technical work that led into the capstone.</dd></div>
-              <div><dt>Technical design</dt><dd>My documented flow uses S3, SQS FIFO, Lambda scoring, PostgreSQL, DynamoDB projections, alert processing and reporting.</dd></div>
-              <div><dt>Current status</dt><dd>I distinguish implemented code from the proposed cloud path; I have not yet verified the full end-to-end AWS integration.</dd></div>
+              <div><dt>Business problem</dt><dd>For fictional Imbokodo Bank, I built a transaction monitoring workflow that separates invalid source rows from valid high-risk activity and gives analysts evidence for review.</dd></div>
+              <div><dt>Project evidence</dt><dd><strong>Nompil/fintrust</strong> is my existing capstone repository. The separate <strong>fintrust-cloud-portfolio</strong> repository documents my Weeks 1-12 learning work.</dd></div>
+              <div><dt>Cloud architecture</dt><dd>The deployed demonstration uses API Gateway, Lambda, Cognito and a private PostgreSQL ledger, with S3, SQS FIFO and DynamoDB supporting the processing and evidence flow.</dd></div>
+              <div><dt>Verified outcomes</dt><dd>Release evidence dated 22 October 2026 records 1,181 passing Linux tests and live verification of sign-in, transaction intake, risk scoring, review and reporting.</dd></div>
+              <div><dt>Demo access</dt><dd>The demo link is available, but sign-in requires a separately provisioned account. The repository's runbook documents hosting status and operational limits; no credentials are published.</dd></div>
             </dl>
             <div class="capstone-links">
-              <a class="button button-primary" href="https://nompil.github.io/NE_Capstone_Presentation/" target="_blank" rel="noreferrer">View presentation <span aria-hidden="true">↗</span></a>
-              <a class="button button-secondary" href="https://github.com/Nompil/fintrust-cloud-portfolio/blob/main/capstone-report.pdf" target="_blank" rel="noreferrer">View capstone report <span aria-hidden="true">↗</span></a>
-              <a class="button button-secondary" href="https://github.com/Nompil/fintrust-cloud-portfolio/blob/main/portfolio-and-capstone-plan.md" target="_blank" rel="noreferrer">View capstone plan <span aria-hidden="true">↗</span></a>
-              <a class="button button-secondary" href="https://github.com/Nompil/fintrust-cloud-portfolio" target="_blank" rel="noreferrer">View weekly portfolio <span aria-hidden="true">↗</span></a>
+              <a class="button button-primary" href="https://github.com/Nompil/fintrust" target="_blank" rel="noreferrer">View existing capstone repository <span aria-hidden="true">↗</span></a>
+              <a class="button button-secondary" href="https://qzgzopn8o4.execute-api.af-south-1.amazonaws.com/dev/" target="_blank" rel="noreferrer">Open AWS demonstration <span aria-hidden="true">↗</span></a>
+              <a class="button button-secondary" href="https://nompil.github.io/NE_Capstone_Presentation/" target="_blank" rel="noreferrer">View presentation <span aria-hidden="true">↗</span></a>
+              <a class="button button-secondary" href="https://github.com/Nompil/fintrust/blob/release%2Ffintrust-consolidated-20261016/docs/CLOUD_DEMONSTRATION_RUNBOOK.md" target="_blank" rel="noreferrer">Read demonstration runbook <span aria-hidden="true">↗</span></a>
+              <a class="button button-secondary" href="https://github.com/Nompil/fintrust/tree/release%2Ffintrust-consolidated-20261016/docs/EVIDENCE/14-presentation-feedback-2026-10-22" target="_blank" rel="noreferrer">View final cloud evidence <span aria-hidden="true">↗</span></a>
+              <a class="button button-secondary" href="https://github.com/Nompil/fintrust/actions/runs/39766764595" target="_blank" rel="noreferrer">View Linux CI results <span aria-hidden="true">↗</span></a>
             </div>
-            <p class="confidentiality-note">My presentation describes the workbench, but access is controlled and it is marked for internal use, not as a public demo. The links above provide my shareable project evidence.</p>
+            <p class="confidentiality-note">Imbokodo Bank and all demonstration transactions are fictional. The cloud app requires a separately provisioned account; the public repository and evidence are available without AWS access.</p>
           </div>
         </article>
       </section>

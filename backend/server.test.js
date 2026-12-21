@@ -44,11 +44,12 @@ test("points certification questions to the existing credential record", () => {
 test("describes the capstone and links its supplied project evidence", () => {
   const result = answerQuestion("What is Nompilo's cloud capstone?");
   assert.equal(result.matched, true);
-  assert.ok(result.answer.some((paragraph) => paragraph.includes("Transaction Insights")));
-  assert.ok(result.answer.some((paragraph) => paragraph.includes("not yet verified")));
-  assert.ok(result.evidence.some((source) => source.href === "https://github.com/Nompil/fintrust-cloud-portfolio/blob/main/portfolio-and-capstone-plan.md"));
-  assert.ok(result.evidence.some((source) => source.href === "https://github.com/Nompil/fintrust-cloud-portfolio/blob/main/capstone-report.pdf"));
-  assert.ok(result.evidence.some((source) => source.href === "https://github.com/Nompil/fintrust-cloud-portfolio"));
+  assert.ok(result.answer.some((paragraph) => paragraph.includes("existing capstone is FinTrust")));
+  assert.ok(result.answer.some((paragraph) => paragraph.includes("1,181 passing Linux tests")));
+  assert.ok(result.evidence.some((source) => source.href === "https://github.com/Nompil/fintrust"));
+  assert.ok(result.evidence.some((source) => source.href === "https://qzgzopn8o4.execute-api.af-south-1.amazonaws.com/dev/"));
+  assert.ok(result.evidence.some((source) => source.label === "Weeks 1-12 learning portfolio" && source.href === "https://github.com/Nompil/fintrust-cloud-portfolio"));
+  assert.ok(result.evidence.some((source) => source.href === "https://github.com/Nompil/fintrust/tree/release%2Ffintrust-consolidated-20261016/docs/EVIDENCE/14-presentation-feedback-2026-10-22"));
 });
 
 test("does not invent an answer for an unsupported question", () => {

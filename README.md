@@ -4,11 +4,14 @@ This is Nompilo Eugenia Mchunu's separate portfolio for the Nedbank cloud
 learnership, Cloud Data Solutions Accelerator programme, capstone, learning
 reflections and supporting evidence.
 
-The site is independent from the existing professional profile:
+The site is independent from the existing professional profile. It also keeps
+the existing capstone application separate from the weekly learning record:
 
+- Existing capstone application: <https://github.com/Nompil/fintrust>
+- Capstone AWS demonstration: <https://qzgzopn8o4.execute-api.af-south-1.amazonaws.com/dev/>
+- Weeks 1-12 learning record: <https://github.com/Nompil/fintrust-cloud-portfolio>
 - Existing professional profile: <https://nompil.github.io/My-Profile/>
 - Cloud learnership portfolio: <https://nompil.github.io/Cloud-Learnership-Portfolio/>
-- Capstone weekly work: <https://github.com/Nompil/fintrust-cloud-portfolio>
 
 ## Publishing
 
