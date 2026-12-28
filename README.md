@@ -16,13 +16,13 @@ the existing capstone application separate from the weekly learning record:
 - Existing professional profile: <https://nompil.github.io/My-Profile/>
 - Cloud learnership portfolio: <https://nompil.github.io/Cloud-Learnership-Portfolio/>
 
-The site also introduces a proposed responsible ML/AI project inspired by
-reflection on consequential results. It is explicitly marked as not yet built
-or trained. The proposed work uses public or synthetic data, evaluates model
-quality and fairness across groups, tests mitigations and documents trade-offs
-and limitations rather than claiming perfect neutrality.
-The certification section separately lists the Microsoft Azure Fundamentals
-(AZ-900) exam planned for January 2027 as in progress, not earned.
+The site also introduces a proposed responsible ML project informed by
+responsible-AI learning. It is explicitly marked as not yet built or trained.
+The proposed work uses public or synthetic data, examines model quality and
+fairness across groups, tests mitigations and documents trade-offs and limits.
+The certification section separately lists AZ-900 (January 2027) and AI-901
+(date to be confirmed) as planned exams, distinct from completed DataCamp
+learning tracks and earned certifications.
 
 ## Publishing
 

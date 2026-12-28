@@ -658,6 +658,9 @@ h1, h2, h3, p, dt, dd, span, a, label, button { overflow-wrap: anywhere; }
 .next-project-steps article { padding: 1rem; border: 1px solid var(--line); border-radius: .65rem; background: #f8fafb; }
 .next-project-steps span { color: var(--teal); font-size: .66rem; font-weight: 800; letter-spacing: .11em; }
 .next-project-steps h4 { margin: .45rem 0; font-family: "Manrope", sans-serif; font-size: 1rem; }
+.next-project-learning { margin-top: 1rem; padding: 1.1rem 1.2rem; border-left: 4px solid var(--pink); border-radius: .55rem; background: #fff8f6; }
+.next-project-learning .eyebrow { margin-bottom: .45rem; color: var(--pink); }
+.next-project-learning p:last-child { max-width: 950px; margin-bottom: 0; color: var(--ink); }
 .next-project-steps p { margin: 0; color: var(--muted); font-size: .82rem; }
 .next-project-principle { margin: 1rem 0 0; padding: .9rem 1rem; border-left: 3px solid var(--pink); color: var(--muted); background: #fff8f6; font-size: .86rem; }
 .next-project-principle strong { color: var(--ink); }

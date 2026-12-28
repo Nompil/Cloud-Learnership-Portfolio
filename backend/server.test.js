@@ -40,13 +40,15 @@ test("describes the planned fair-ML project without claiming it is built", () =>
   assert.equal(result.title, "What is Nompilo's proposed responsible AI project?");
   assert.ok(result.answer.some((paragraph) => paragraph.includes("public or synthetic data")));
   assert.ok(result.answer.some((paragraph) => paragraph.includes("has not been built or trained yet")));
+  assert.ok(result.answer.some((paragraph) => paragraph.includes("more than overall accuracy")));
   assert.ok(result.evidence.some((source) => source.href === "#next-project"));
 });
 
 test("points certification questions to the existing credential record", () => {
   const result = answerQuestion("What certifications has Nompilo earned?");
   assert.equal(result.matched, true);
-  assert.ok(result.answer.some((paragraph) => paragraph.includes("nine professional certificates")));
+  assert.ok(result.answer.some((paragraph) => paragraph.includes("completed DataCamp records")));
+  assert.ok(result.answer.some((paragraph) => paragraph.includes("plan to take AI-901")));
   assert.ok(result.evidence.some((source) => source.href === "#certifications"));
 });
 

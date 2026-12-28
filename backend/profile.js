@@ -4,8 +4,8 @@ const responses = [
     title: "What certifications has Nompilo earned?",
     match: /\b(certification|certifications|certificate|certificates|credential|credentials)\b/i,
     answer: [
-      "My existing profile lists nine professional certificates across Azure AI, cybersecurity, IT support, project management, AI and Red Hat systems administration.",
-      "I now hold the AWS Certified Solutions Architect - Associate certification (SAA-C03), with public Credly verification, alongside the supplied Praesignis completion certificate. I keep remaining Knowledge Check, CloudLabs and DataCamp records separate until verified.",
+      "I hold the AWS Certified Solutions Architect - Associate certification (SAA-C03), with public Credly verification, and professional certificates across Azure AI, cybersecurity, IT support, project management and systems administration.",
+      "My completed DataCamp records include AI and Azure Fundamentals learning tracks and related courses; these are course completions, not Microsoft exam credentials. I am preparing for AZ-900 in January 2027 and plan to take AI-901 later; neither exam is listed as earned.",
     ],
     evidence: [
       { label: "Nine verified credential links", href: "#certifications" },
@@ -43,8 +43,8 @@ const responses = [
     title: "What is Nompilo's proposed responsible AI project?",
     match: /\b(machine learning|ml\/ai|artificial intelligence|responsible ai|model training|training models|train(?:ing)? (?:a|an|the )?model|bias(?:ed|es)?|unbiased|fairness|next project)\b/i,
     answer: [
-      "My proposed next project is to train and evaluate machine-learning models with fairness and accountability in mind. Reflection on my own results has made me curious about how data, labels and model choices can shape consequential outcomes.",
-      "I plan to use responsibly sourced public or synthetic data, establish a reproducible baseline, compare predictive quality and relevant fairness measures across groups, test mitigations and document trade-offs in a model card. This project has not been built or trained yet, and I would not claim any model can be completely unbiased.",
+      "My interest in responsible AI has led me to ask how data, assumptions and model design can influence decisions that affect people, including outcomes that differ across groups. I want to explore this through a small, explainable machine-learning project; it is a proposed direction and has not been built or trained yet.",
+      "I plan to define a specific decision scenario, establish a reproducible baseline using responsibly sourced public or synthetic data, audit performance and relevant error rates across groups, then test suitable mitigations and document trade-offs in a model card. I want to learn how disparities emerge and why responsible machine learning requires more than overall accuracy; I would not claim any model can be completely unbiased.",
     ],
     evidence: [
       { label: "Proposed ML/AI project", href: "#next-project" },
