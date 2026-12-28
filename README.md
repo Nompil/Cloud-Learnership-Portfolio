@@ -3,6 +3,9 @@
 This is Nompilo Eugenia Mchunu's separate portfolio for the Nedbank cloud
 learnership, Cloud Data Solutions Accelerator programme, capstone, learning
 reflections and supporting evidence.
+Its skills section separates technical skills practised through the 12-week
+programme from the cloud architecture, transaction-processing, testing and
+delivery skills applied in the FinTrust team capstone.
 
 The site is independent from the existing professional profile. It also keeps
 the existing capstone application separate from the weekly learning record:
